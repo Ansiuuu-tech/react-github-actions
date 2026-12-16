@@ -9,10 +9,16 @@ jobs:
       steps:
         - name: checkout
           uses: actions/checkout@v3
+
+        - name: setup node js in vm
+          uses: actions/setup-node@v3
           with:
             node-version: "18.x"
-            cache: "npm"
+            cache: "npm"    
         - name: install dependency
           run: npm ci   
+        - name: run eslint
+          run: npm run lint
+
         - name: make react build
           run: npm run build         
